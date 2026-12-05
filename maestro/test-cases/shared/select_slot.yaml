@@ -1,0 +1,16 @@
+appId: com.quarizm.ghaith
+---
+- scrollUntilVisible:
+    element:
+      text: 'موعد التوصيل[\s\S]*'
+    direction: DOWN
+- tapOn:
+    text: 'موعد التوصيل[\s\S]*'
+- waitForAnimationToEnd:
+    timeout: 4000
+- tapOn: "10:00 ص"
+- waitForAnimationToEnd:
+    timeout: 4000
+- tapOn: "تأكيد الموعد"
+- waitForAnimationToEnd:
+    timeout: 4000

@@ -1,0 +1,20 @@
+appId: com.quarizm.ghaith
+name: TC-23
+tags:
+  - medium
+---
+- runFlow: shared/login.yaml
+- tapOn: "الحساب"
+- waitForAnimationToEnd:
+    timeout: 4000
+- swipe:
+    start: 50%, 80%
+    end: 50%, 25%
+- waitForAnimationToEnd:
+    timeout: 4000
+- tapOn: "البلاغات والشكاوى"
+- waitForAnimationToEnd:
+    timeout: 4000
+- tapOn: "إرسال البلاغ"
+- assertVisible: "هذا الحقل مطلوب"
+- takeScreenshot: "TC-23"

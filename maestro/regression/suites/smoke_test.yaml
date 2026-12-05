@@ -1,0 +1,10 @@
+appId: com.quarizm.ghaith
+---
+# اختبار الدخان السريع (Smoke Test Suite)
+# للتأكد من استقرار التطبيق: البداية -> اختيار الحساب -> تسجيل دخول العميل -> الرئيسية
+# بيبدأ من الصفر (بيمسح بيانات التطبيق) فمش بيتأثر بحالة التطبيق قبل التشغيل
+- runFlow: ../flows/00_onboarding/01_welcome_screens.yaml
+- runFlow: ../flows/00_onboarding/02_choose_role.yaml
+- runFlow: ../flows/01_auth/01_login_client.yaml
+- runFlow: ../flows/01_auth/03_verify_otp.yaml
+- runFlow: ../flows/02_client_flows/02_home_screen.yaml

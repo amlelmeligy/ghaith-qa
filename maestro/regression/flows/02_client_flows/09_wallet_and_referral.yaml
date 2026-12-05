@@ -1,0 +1,41 @@
+appId: com.quarizm.ghaith
+---
+# اختبار المحفظة، نقاط الولاء، المفضلة، ودعوة صديق
+# نقطة البداية: أي تاب رئيسي | نقطة النهاية: تاب الحساب
+
+- tapOn: "الحساب"
+- assertVisible: "المحفظة"
+
+# المحفظة: الرصيد وسجل المعاملات وزر الشحن
+- tapOn: "المحفظة"
+- assertVisible: "محفظتى"
+- assertVisible: ".*\\d+"
+- assertVisible: "سجل المعاملات.*"
+- assertVisible: "شحن المحفظة"
+- takeScreenshot: wallet_screen
+- back
+
+# نقاط الولاء: الرصيد، طرق الكسب، وزر الاستبدال
+- tapOn: "نقاط الولاء"
+- assertVisible: "رصيد نقاطك.*نقطة.*"
+- assertVisible: "إكسب نقاط.*من الطلبات.*من دعوة صديق.*"
+- assertVisible: "إستبدال النقاط"
+- takeScreenshot: loyalty_points_screen
+- back
+
+# المفضلة
+- tapOn: "المفضلة"
+- assertVisible: "المفضلة"
+- takeScreenshot: favorites_screen
+- back
+
+# دعوة صديق: كود الدعوة وزر النسخ والمشاركة
+- scrollUntilVisible:
+    element: "دعوة صديق"
+    direction: DOWN
+- tapOn: "دعوة صديق"
+- assertVisible: "[A-Z0-9]{6,}\nنسخ"
+- assertVisible: "مشاركة عبر الواتساب"
+- takeScreenshot: referral_screen
+- back
+- assertVisible: "دعوة صديق"

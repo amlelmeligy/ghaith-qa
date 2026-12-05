@@ -1,0 +1,26 @@
+appId: com.quarizm.ghaith
+name: TC-24
+tags:
+  - medium
+---
+- runFlow: shared/login.yaml
+- tapOn: "الحساب"
+- waitForAnimationToEnd:
+    timeout: 4000
+- swipe:
+    start: 50%, 80%
+    end: 50%, 25%
+- waitForAnimationToEnd:
+    timeout: 4000
+- tapOn: "تسجيل الخروج"
+- waitForAnimationToEnd:
+    timeout: 4000
+- tapOn: "تسجيل خروج"
+- waitForAnimationToEnd:
+    timeout: 4000
+- stopApp
+- launchApp
+- waitForAnimationToEnd:
+    timeout: 4000
+- assertVisible: "إختر نوع حسابك"
+- takeScreenshot: "TC-24"

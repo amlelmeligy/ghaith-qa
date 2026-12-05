@@ -1,0 +1,22 @@
+appId: com.quarizm.ghaith
+---
+# اختبار استكمال الملف الشخصي والدخول كزائر
+- assertVisible: ".*(الملف الشخصي|البيانات|الاسم|تخطي).*"
+- takeScreenshot: complete_profile_screen.png
+
+# تجربة خيار الدخول كزائر إذا كان متوفراً
+- tapOn:
+    text: ".*(زائر|تخطي|لاحقاً).*"
+    optional: true
+
+# في حال وجود حقول البيانات الشخصية
+- tapOn:
+    text: ".*الاسم.*"
+    optional: true
+- inputText: "محمد أحمد"
+- hideKeyboard
+
+- tapOn:
+    text: ".*(حفظ|متابعة|استمرار).*"
+    optional: true
+- takeScreenshot: profile_completed.png

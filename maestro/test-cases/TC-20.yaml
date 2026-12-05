@@ -1,0 +1,29 @@
+appId: com.quarizm.ghaith
+name: TC-20
+tags:
+  - medium
+---
+- runFlow: shared/login.yaml
+- tapOn: "جالونات"
+- waitForAnimationToEnd:
+    timeout: 4000
+# Heart icon on a 1080 x 2400 screen. Adjust the point on other screen sizes.
+- tapOn:
+    point: "604,589"
+- waitForAnimationToEnd:
+    timeout: 4000
+- back
+- waitForAnimationToEnd:
+    timeout: 4000
+- tapOn: "الحساب"
+- waitForAnimationToEnd:
+    timeout: 4000
+- tapOn: "المفضلة"
+- waitForAnimationToEnd:
+    timeout: 4000
+- takeScreenshot: "TC-20"
+- tapOn:
+    point: "604,337"
+- waitForAnimationToEnd:
+    timeout: 4000
+- takeScreenshot: "TC-20b"

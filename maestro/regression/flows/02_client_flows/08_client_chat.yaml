@@ -1,0 +1,40 @@
+appId: com.quarizm.ghaith
+---
+# اختبار شات العميل مع المندوب وشاشة البلاغ من داخل تفاصيل الطلب
+# نقطة البداية: تفاصيل الطلب (وأزرار التواصل ظاهرة) | نقطة النهاية: تفاصيل الطلب
+
+# فتح المحادثة مع المندوب
+- tapOn: "محادثة المندوب"
+- extendedWaitUntil:
+    visible: "طلب"
+    timeout: 15000
+# الهيدر فيه رقم الطلب والمنتج
+- assertVisible: ".*ORD-\\d+"
+- assertVisible: "12x مياه غيث 330 مل.*"
+- takeScreenshot: client_chat_screen
+
+# كتابة رسالة (حقل الكتابة وزر الإرسال أيقونات من غير نص، فبنستخدم مكانهم)
+- tapOn:
+    point: "60%,93%"
+- inputText: "QA automation test message"
+- hideKeyboard
+- tapOn:
+    point: "12%,93%"
+- extendedWaitUntil:
+    visible: ".*QA automation test message.*"
+    timeout: 15000
+- assertNotVisible: "لا توجد رسائل بعد، ابدأ المحادثة"
+- takeScreenshot: chat_message_sent
+
+# الرجوع لتفاصيل الطلب
+- back
+- assertVisible: "ملخص الطلب"
+
+# شاشة إنشاء بلاغ مرتبط بالطلب (فتح وتراجع من غير إرسال)
+- tapOn: "إبلاغ"
+- assertVisible: "انشاء بلاغ جديد"
+- assertVisible: "تفاصيل البلاغ"
+- assertVisible: "إرسال البلاغ"
+- takeScreenshot: client_report_screen
+- back
+- assertVisible: "ملخص الطلب"

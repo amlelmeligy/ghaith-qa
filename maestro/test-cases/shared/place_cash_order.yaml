@@ -1,0 +1,22 @@
+appId: com.quarizm.ghaith
+---
+- runFlow: add_product.yaml
+- tapOn: "السلة"
+- waitForAnimationToEnd:
+    timeout: 4000
+- runFlow: select_slot.yaml
+- scrollUntilVisible:
+    element:
+      text: "التالى"
+    direction: DOWN
+- tapOn: "التالى"
+- waitForAnimationToEnd:
+    timeout: 4000
+- scrollUntilVisible:
+    element:
+      text: "تأكيد"
+    direction: DOWN
+- tapOn: "تأكيد"
+- extendedWaitUntil:
+    visible: "تتبع الطلب"
+    timeout: 15000

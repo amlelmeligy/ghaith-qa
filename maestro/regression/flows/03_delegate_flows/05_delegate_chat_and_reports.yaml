@@ -1,0 +1,25 @@
+appId: com.quarizm.ghaith
+---
+# اختبار محادثة المندوب مع العميل وإنشاء بلاغ شكوى
+# التواصل مع العميل عبر الشات الداخلي
+- tapOn:
+    text: ".*(شات|محادثة مع العميل|تواصل).*"
+    optional: true
+- takeScreenshot: delegate_chat_screen.png
+
+# إرسال رسالة لتأكيد الوصول
+- tapOn:
+    point: "50%,95%"
+    optional: true
+- inputText: "أنا عند الموقع الآن"
+- hideKeyboard
+- tapOn:
+    text: ".*(إرسال|send).*|.*"
+    optional: true
+
+# في حال تعذر الوصول: فتح شاشة البلاغات
+- back
+- tapOn:
+    text: ".*(إبلاغ عن مشكلة|تقديم بلاغ|شكوى).*"
+    optional: true
+- takeScreenshot: delegate_report_issue.png

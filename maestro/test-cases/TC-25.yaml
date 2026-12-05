@@ -1,0 +1,8 @@
+appId: com.quarizm.ghaith
+name: TC-25
+tags:
+  - low
+---
+- runFlow: shared/open_login.yaml
+- takeScreenshot: "TC-25b"
+- assertVisible: "ليس لديك حساب.*"

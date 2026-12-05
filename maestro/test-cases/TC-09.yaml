@@ -1,0 +1,17 @@
+appId: com.quarizm.ghaith
+name: TC-09
+tags:
+  - high
+---
+- runFlow: shared/login.yaml
+- tapOn:
+    text: 'مياه غيث النقية[\s\S]*'
+    index: 0
+- extendedWaitUntil:
+    visible: "أضف إلى السلة"
+    timeout: 10000
+# Minus button on a 1080 x 2400 screen. Adjust the point on other screen sizes.
+- tapOn:
+    point: "334,1066"
+- assertVisible: "12"
+- takeScreenshot: "TC-09"

@@ -1,0 +1,15 @@
+appId: com.quarizm.ghaith
+name: TC-03
+tags:
+  - critical
+---
+- runFlow: shared/open_login.yaml
+- tapOn: "إرسال رمز التحقق"
+- assertVisible: "هذا الحقل مطلوب"
+- takeScreenshot: "TC-03"
+- tapOn: "05xxxxxxxx"
+- inputText: "123"
+- hideKeyboard
+- tapOn: "إرسال رمز التحقق"
+- assertVisible: "رقم الجوال غير صحيح"
+- takeScreenshot: "TC-03b"

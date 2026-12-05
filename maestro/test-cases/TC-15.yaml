@@ -1,0 +1,22 @@
+appId: com.quarizm.ghaith
+name: TC-15
+tags:
+  - high
+---
+- runFlow: shared/login.yaml
+- tapOn: "الحساب"
+- waitForAnimationToEnd:
+    timeout: 4000
+- tapOn: "عناويني"
+- waitForAnimationToEnd:
+    timeout: 4000
+- tapOn: "إضافة عنوان"
+- waitForAnimationToEnd:
+    timeout: 4000
+- scrollUntilVisible:
+    element:
+      text: "حفظ العنوان"
+    direction: DOWN
+- tapOn: "حفظ العنوان"
+- assertVisible: "هذا الحقل مطلوب"
+- takeScreenshot: "TC-15"

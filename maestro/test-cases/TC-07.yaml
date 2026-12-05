@@ -1,0 +1,15 @@
+appId: com.quarizm.ghaith
+name: TC-07
+tags:
+  - critical
+---
+- runFlow: shared/guest.yaml
+- tapOn:
+    text: 'مياه غيث النقية[\s\S]*'
+    index: 0
+- extendedWaitUntil:
+    visible: "أضف إلى السلة"
+    timeout: 10000
+- tapOn: "أضف إلى السلة"
+- assertVisible: "تسجيل الدخول مطلوب"
+- takeScreenshot: "TC-07"

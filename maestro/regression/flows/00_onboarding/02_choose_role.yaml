@@ -1,0 +1,26 @@
+appId: com.quarizm.ghaith
+---
+# اختبار شاشة اختيار نوع الحساب (مستخدم / مندوب)
+# نقطة البداية: شاشة "إختر نوع حسابك" | نقطة النهاية: شاشة "إبدأ رحلتك معنا" (مسار العميل)
+
+# التأكد من ظهور الخيارين وزر المتابعة
+- assertVisible: "إختر نوع حسابك"
+- assertVisible: "مستخدم"
+- assertVisible: "مندوب"
+- assertVisible: "متابعة"
+- takeScreenshot: role_selection_screen
+
+# تجربة التبديل بين الخيارين: الشاشة لازم تفضل زي ما هي لحد الضغط على متابعة
+- tapOn: "مندوب"
+- assertVisible: "إختر نوع حسابك"
+- takeScreenshot: role_delegate_selected
+- tapOn: "مستخدم"
+- assertVisible: "إختر نوع حسابك"
+- takeScreenshot: role_client_selected
+
+# المتابعة كمستخدم (عميل)
+- tapOn: "متابعة"
+- assertVisible: "إبدأ رحلتك معنا"
+- assertVisible: "تسجيل دخول"
+- assertVisible: "الدخول الآن والتسجيل لاحقاً"
+- takeScreenshot: after_role_continue

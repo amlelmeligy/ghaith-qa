@@ -1,0 +1,17 @@
+appId: com.quarizm.ghaith
+name: TC-05
+tags:
+  - critical
+---
+- runFlow: shared/login.yaml
+- runFlow: shared/add_product.yaml
+- tapOn: "السلة"
+- waitForAnimationToEnd:
+    timeout: 4000
+- takeScreenshot: "TC-05a"
+- scrollUntilVisible:
+    element:
+      text: "التالى"
+    direction: DOWN
+- takeScreenshot: "TC-05"
+# Review the screenshots by hand: compare unit price x quantity with the summary.

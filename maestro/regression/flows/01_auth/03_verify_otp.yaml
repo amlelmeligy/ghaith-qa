@@ -1,0 +1,24 @@
+appId: com.quarizm.ghaith
+env:
+  OTP_CODE: ${OTP_CODE || '1234'}
+---
+# اختبار إدخال وتأكيد رمز التحقق (OTP) - مشترك بين العميل والمندوب
+# نقطة البداية: شاشة "تأكيد رقم الجوال" | نقطة النهاية: الشاشة الرئيسية للحساب
+- assertVisible: "تأكيد رقم الجوال"
+- assertVisible: ".*إعادة إرسال الرمز.*"
+- takeScreenshot: otp_screen
+
+# إدخال رمز التحقق التجريبي (المؤشر بيكون على الخانة الأولى تلقائياً)
+- inputText: ${OTP_CODE}
+- takeScreenshot: otp_digits_entered
+
+# الرمز بيتأكد تلقائياً بعد إدخال 4 أرقام؛ زر التأكيد احتياطي فقط
+- tapOn:
+    text: "تأكيد"
+    optional: true
+
+# لازم نخرج من شاشة الـ OTP (لو الرمز غلط هنفضل عليها والتيست يفشل)
+- extendedWaitUntil:
+    notVisible: "تأكيد رقم الجوال"
+    timeout: 20000
+- takeScreenshot: after_otp_verification

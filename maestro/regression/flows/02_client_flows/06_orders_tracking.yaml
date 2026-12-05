@@ -1,0 +1,46 @@
+appId: com.quarizm.ghaith
+---
+# اختبار قائمة الطلبات وتفاصيل الطلب (Order Tracking)
+# الحالات: قيد المراجعة -> جاري التحضير -> في الطريق -> تم التسليم
+# نقطة البداية: قائمة الطلبات (بعد إنشاء طلب جديد) | نقطة النهاية: تفاصيل الطلب الجديد
+
+- assertVisible: "الطلبات"
+- assertVisible: "الحالية"
+- assertVisible: "المنتهية"
+
+# كارت الطلب: السعر، الحالة، رقم الطلب، المندوب، الكمية، التاريخ
+- assertVisible: "سعر الطلب:.*قيد المراجعة.*رقم الطلب:.*ORD-\\d+.*اسم المندوب:.*الكمية:.*12 منتج.*التاريخ:.*عرض الطلب"
+- takeScreenshot: orders_list_screen
+
+# تاب المنتهية ثم الرجوع للحالية
+- tapOn: "المنتهية"
+- takeScreenshot: orders_finished_tab
+- tapOn: "الحالية"
+
+# فتح أحدث طلب (أول كارت): زر "عرض الطلب" في آخر الكارت (91% من ارتفاعه)
+- tapOn:
+    text: ".*ORD-\\d+.*عرض الطلب"
+    index: 0
+    point: "50%,91%"
+- extendedWaitUntil:
+    visible: "ملخص الطلب"
+    timeout: 15000
+
+# التأكد إنه الطلب اللي لسه معمول: نفس المنتج والكمية وعنوان الاختبار
+- assertVisible: ".*مياه غيث 330 مل \\(عبوة 40\\).*الكمية: 12"
+- assertVisible: "رقم الطلب:.*ORD-\\d+"
+- assertVisible: "حالة الطلب.*قيد المراجعة"
+- assertVisible: "موعد التوصيل:.*"
+- assertVisible: "عنوان التوصيل.*QA_Automation.*"
+- assertVisible: "إلغاء الطلب"
+- assertVisible: "عرض الفاتورة"
+- takeScreenshot: order_details_tracking
+
+# باقي التفاصيل: طريقة الدفع، ملخص الأسعار، وأزرار التواصل
+- scrollUntilVisible:
+    element: "محادثة المندوب"
+    direction: DOWN
+- assertVisible: "طريقة الدفع.*الدفع عند الاستلام"
+- assertVisible: "ملخص الطلب.*المجموع الفرعي.*الإجمالي.*"
+- assertVisible: "إبلاغ"
+- takeScreenshot: order_status_verified

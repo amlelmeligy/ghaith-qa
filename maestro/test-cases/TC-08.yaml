@@ -1,0 +1,10 @@
+appId: com.quarizm.ghaith
+name: TC-08
+tags:
+  - high
+---
+- runFlow: shared/guest.yaml
+- takeScreenshot: "TC-08"
+# Fails until BUG 003 is fixed: prices must not appear before a location is set.
+- assertVisible: "لم يتم تحديد الموقع"
+- assertNotVisible: 'مياه غيث النقية[\s\S]*'

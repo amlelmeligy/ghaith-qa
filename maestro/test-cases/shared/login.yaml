@@ -1,0 +1,31 @@
+appId: com.quarizm.ghaith
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible: "متابعة"
+    timeout: 15000
+- tapOn: "متابعة"
+- waitForAnimationToEnd:
+    timeout: 4000
+- tapOn: "تخطي"
+- waitForAnimationToEnd:
+    timeout: 4000
+- tapOn: "متابعة"
+- waitForAnimationToEnd:
+    timeout: 4000
+- tapOn: "تسجيل دخول"
+- waitForAnimationToEnd:
+    timeout: 4000
+- tapOn: "05xxxxxxxx"
+- inputText: "500500500"
+- hideKeyboard
+- tapOn: "إرسال رمز التحقق"
+- waitForAnimationToEnd:
+    timeout: 4000
+- inputText: "1234"
+- extendedWaitUntil:
+    visible: "الرئيسية"
+    timeout: 20000
+- waitForAnimationToEnd:
+    timeout: 4000

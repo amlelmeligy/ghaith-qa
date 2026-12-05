@@ -1,0 +1,19 @@
+appId: com.quarizm.ghaith
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible: "متابعة"
+    timeout: 15000
+- tapOn: "متابعة"
+- waitForAnimationToEnd:
+    timeout: 4000
+- tapOn: "تخطي"
+- waitForAnimationToEnd:
+    timeout: 4000
+- tapOn: "متابعة"
+- waitForAnimationToEnd:
+    timeout: 4000
+- tapOn: "تسجيل دخول"
+- waitForAnimationToEnd:
+    timeout: 4000

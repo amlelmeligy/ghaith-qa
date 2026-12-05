@@ -1,0 +1,29 @@
+appId: com.quarizm.ghaith
+---
+# حزمة اختبار الانحدار الشامل لتطبيق غيث (Full Regression Suite)
+# 1. شاشات البداية والدخول
+- runFlow: ../flows/00_onboarding/01_welcome_screens.yaml
+- runFlow: ../flows/00_onboarding/02_choose_role.yaml
+- runFlow: ../flows/01_auth/01_login_client.yaml
+- runFlow: ../flows/01_auth/03_verify_otp.yaml
+
+# 2. رحلة العميل بالكامل
+- runFlow: ../flows/02_client_flows/01_location_and_map.yaml
+- runFlow: ../flows/02_client_flows/02_home_screen.yaml
+- runFlow: ../flows/02_client_flows/03_product_details_and_min_qty.yaml
+- runFlow: ../flows/02_client_flows/04_cart_and_schedule.yaml
+- runFlow: ../flows/02_client_flows/05_checkout_and_payment.yaml
+- runFlow: ../flows/02_client_flows/06_orders_tracking.yaml
+- runFlow: ../flows/02_client_flows/07_cancel_order_with_reason.yaml
+- runFlow: ../flows/02_client_flows/08_client_chat.yaml
+- runFlow: ../flows/02_client_flows/09_wallet_and_referral.yaml
+- runFlow: ../flows/02_client_flows/10_profile_and_saved_addresses.yaml
+
+# 3. رحلة المندوب بالكامل
+- runFlow: ../flows/01_auth/02_login_delegate.yaml
+- runFlow: ../flows/03_delegate_flows/01_delegate_home_and_calendar.yaml
+- runFlow: ../flows/03_delegate_flows/02_delegate_orders_list.yaml
+- runFlow: ../flows/03_delegate_flows/03_order_execution_and_status_change.yaml
+- runFlow: ../flows/03_delegate_flows/04_modify_delivery_time.yaml
+- runFlow: ../flows/03_delegate_flows/05_delegate_chat_and_reports.yaml
+- runFlow: ../flows/03_delegate_flows/06_delivered_and_rating.yaml

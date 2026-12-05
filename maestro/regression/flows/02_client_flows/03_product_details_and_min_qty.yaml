@@ -1,0 +1,45 @@
+appId: com.quarizm.ghaith
+---
+# اختبار تفاصيل المنتج والحد الأدنى للكمية (Business Rule: Min Quantity)
+# القاعدة: عداد الكمية لا يقبل أقل من الحد الأدنى للطلب (12 عبوة لهذا المنتج)
+# نقطة البداية: الشاشة الرئيسية | نقطة النهاية: الشاشة الرئيسية والمنتج في السلة
+
+# فتح منتج "مياه غيث 330 مل (عبوة 40)"
+- tapOn: ".*مياه غيث 330 مل.*"
+- extendedWaitUntil:
+    visible: "أضف إلى السلة"
+    timeout: 15000
+- takeScreenshot: product_details_screen
+
+# تفاصيل المنتج: الاسم، التوفر، الوصف، والكمية الافتراضية = الحد الأدنى (12)
+- assertVisible: ".*مياه غيث 330 مل \\(عبوة 40\\).*متوفر.*"
+- assertVisible: ".*\n12\nالحد الأدنى للطلب 12 عبوة"
+- assertVisible: "الوصف.*"
+
+# زيادة الكمية (+): أزرار العداد أيقونات من غير نص، فبنستخدم مكانها على الشاشة
+- tapOn:
+    point: "10%,44%"
+- assertVisible: ".*\n13\nالحد الأدنى للطلب 12 عبوة"
+- takeScreenshot: quantity_increased
+
+# تقليل الكمية (-) للرجوع للحد الأدنى
+- tapOn:
+    point: "31%,44%"
+- assertVisible: ".*\n12\nالحد الأدنى للطلب 12 عبوة"
+
+# محاولة النزول تحت الحد الأدنى: الكمية لازم تفضل 12
+- tapOn:
+    point: "31%,44%"
+- assertVisible: ".*\n12\nالحد الأدنى للطلب 12 عبوة"
+- takeScreenshot: min_quantity_validation
+
+# إضافة المنتج للسلة
+- tapOn: "أضف إلى السلة"
+- takeScreenshot: product_added_to_cart
+
+# الرجوع للرئيسية: شريط "عرض السلة" لازم يظهر
+- back
+- extendedWaitUntil:
+    visible: "عرض السلة.*"
+    timeout: 15000
+- takeScreenshot: home_with_cart_bar

@@ -1,0 +1,41 @@
+appId: com.quarizm.ghaith
+---
+# اختبار إلغاء الطلب مع سبب الإلغاء (Cancel Order with Reason)
+# القاعدة: الإلغاء متاح قبل حالة "في الطريق" ولازم يكون معاه سبب
+# نقطة البداية: تفاصيل طلب حالته "قيد المراجعة" | نقطة النهاية: قائمة الطلبات
+
+# فتح نافذة تأكيد الإلغاء
+- tapOn: "إلغاء الطلب"
+- assertVisible: "تأكيد إلغاء الطلب.*ORD-\\d+.*سبب الإلغاء"
+# سبب الإلغاء محدد (قائمة منسدلة)
+- assertVisible: "تأخر المندوب"
+- assertVisible: "تراجع"
+- takeScreenshot: cancel_order_dialog
+
+# التراجع: الطلب لازم يفضل زي ما هو
+- tapOn: "تراجع"
+- assertNotVisible: "تأكيد إلغاء الطلب.*"
+- assertVisible: "إلغاء الطلب"
+- takeScreenshot: cancel_order_dismissed
+
+# الإلغاء الفعلي
+- tapOn: "إلغاء الطلب"
+- assertVisible: "تأكيد إلغاء الطلب.*"
+- tapOn: "إلغاء الطلب"
+
+# الحالة بتتحول لملغي مع عرض السبب، وزر الإلغاء بيختفي ويظهر "إعادة الطلب"
+- extendedWaitUntil:
+    visible: "إعادة الطلب"
+    timeout: 20000
+- assertNotVisible: "إلغاء الطلب"
+# بعد الإلغاء زر محادثة المندوب بيختفي ويفضل الإبلاغ بس
+- assertNotVisible: "محادثة المندوب"
+# كارت الحالة في أعلى الصفحة
+- scrollUntilVisible:
+    element: "تم إلغاء الطلب.*تأخر المندوب.*"
+    direction: UP
+- takeScreenshot: order_cancelled_status
+
+# الرجوع لقائمة الطلبات
+- back
+- assertVisible: "الحالية"

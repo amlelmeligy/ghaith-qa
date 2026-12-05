@@ -1,0 +1,32 @@
+appId: com.quarizm.ghaith
+name: TC-13
+tags:
+  - high
+  - creates-order
+---
+- runFlow: shared/login.yaml
+- runFlow: shared/place_cash_order.yaml
+- tapOn: "تتبع الطلب"
+- waitForAnimationToEnd:
+    timeout: 4000
+- tapOn:
+    text: "عرض الطلب"
+    index: 0
+- waitForAnimationToEnd:
+    timeout: 4000
+- tapOn: "إلغاء الطلب"
+- waitForAnimationToEnd:
+    timeout: 4000
+- tapOn:
+    text: "إلغاء الطلب"
+    index: 0
+- waitForAnimationToEnd:
+    timeout: 4000
+- back
+- waitForAnimationToEnd:
+    timeout: 4000
+- tapOn: "المنتهية"
+- waitForAnimationToEnd:
+    timeout: 4000
+- assertVisible: "ملغي"
+- takeScreenshot: "TC-13"

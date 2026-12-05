@@ -1,0 +1,79 @@
+appId: com.quarizm.ghaith
+---
+# اختبار البيانات الشخصية، الصفحات الثابتة، البلاغات، اللغة، وتسجيل الخروج
+# نقطة البداية: أي تاب رئيسي | نقطة النهاية: شاشة "إختر نوع حسابك" (بعد تسجيل الخروج)
+
+- tapOn: "الحساب"
+- scrollUntilVisible:
+    element: "طلباتي"
+    direction: UP
+
+# البيانات الشخصية: الاسم، الجوال، البريد
+- tapOn: ".*\\+966\\d{9}.*"
+- assertVisible: "البيانات الشخصية"
+- assertVisible: "الاسم الكامل"
+- assertVisible: "رقم الجوال"
+- assertVisible: "البريد الإلكتروني"
+- assertVisible: "حفظ التغييرات"
+- assertVisible: "حذف الحساب"
+- takeScreenshot: profile_details_screen
+- back
+
+# طلباتي من صفحة الحساب: بتنقل لتاب الطلبات (مش صفحة جديدة)، فالرجوع بيكون من تاب الحساب
+- tapOn: "طلباتي"
+- assertVisible: "الحالية"
+- takeScreenshot: my_orders_from_account
+- tapOn: "الحساب"
+
+# الصفحات الثابتة
+- scrollUntilVisible:
+    element: "من نحن"
+    direction: DOWN
+- tapOn: "سياسة الخصوصية"
+- takeScreenshot: privacy_policy_screen
+- back
+- tapOn: "الشروط والأحكام"
+- takeScreenshot: terms_screen
+- back
+- tapOn: "من نحن"
+- assertVisible: ".*مياه غيث تصل إلى باب منزلك.*"
+- takeScreenshot: about_us_screen
+- back
+
+# تواصل معنا
+- scrollUntilVisible:
+    element: "تسجيل الخروج"
+    direction: DOWN
+- tapOn: "تواصل معنا"
+- assertVisible: "رسالتك"
+- assertVisible: "البريد الإلكتروني"
+- takeScreenshot: contact_us_screen
+- back
+
+# البلاغات والشكاوى
+- tapOn: "البلاغات والشكاوى"
+- assertVisible: "انشاء بلاغ جديد"
+- assertVisible: "إختر الطلب"
+- assertVisible: "إرسال البلاغ"
+- takeScreenshot: complaints_screen
+- back
+
+# لغة التطبيق (فتح وتراجع من غير تغيير)
+- tapOn: "اللغة.*"
+- assertVisible: "لغة التطبيق"
+- assertVisible: "اللغة العربية"
+- assertVisible: "English"
+- takeScreenshot: app_language_screen
+- back
+
+# تسجيل الخروج: تراجع أولاً ثم تأكيد
+- tapOn: "تسجيل الخروج"
+- assertVisible: "تسجيل خروج.*هل انت متأكد.*"
+- tapOn: "تراجع"
+- assertVisible: "تسجيل الخروج"
+- tapOn: "تسجيل الخروج"
+- tapOn: "تسجيل خروج"
+- extendedWaitUntil:
+    visible: "إختر نوع حسابك"
+    timeout: 20000
+- takeScreenshot: after_logout_screen

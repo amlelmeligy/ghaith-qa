@@ -1,0 +1,31 @@
+appId: com.quarizm.ghaith
+env:
+  DELEGATE_PHONE: ${DELEGATE_PHONE || '555555555'}
+---
+# اختبار تسجيل دخول المندوب
+# نقطة البداية: شاشة "إختر نوع حسابك" (بعد تسجيل خروج العميل) | نقطة النهاية: شاشة "تأكيد رقم الجوال" (OTP)
+# ملاحظة: الرقم لازم يكون مسجل كمندوب في النظام. لتغييره:
+#   maestro test -e DELEGATE_PHONE=5xxxxxxxx ...
+
+- assertVisible: "إختر نوع حسابك"
+- tapOn: "مندوب"
+- tapOn: "متابعة"
+
+# المندوب بيروح مباشرة لشاشة تسجيل الدخول (مفيش خيار الدخول كزائر)
+- assertVisible: "تسجيل الدخول"
+- assertVisible: "رقم الجوال"
+- assertNotVisible: "الدخول الآن والتسجيل لاحقاً"
+- takeScreenshot: delegate_login_screen
+
+# إدخال رقم جوال المندوب
+- tapOn: "05xxxxxxxx"
+- inputText: ${DELEGATE_PHONE}
+- hideKeyboard
+- takeScreenshot: delegate_phone_entered
+
+# طلب رمز التحقق
+- tapOn: "إرسال رمز التحقق"
+- extendedWaitUntil:
+    visible: "تأكيد رقم الجوال"
+    timeout: 20000
+- takeScreenshot: delegate_otp_requested

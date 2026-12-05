@@ -1,0 +1,31 @@
+appId: com.quarizm.ghaith
+name: TC-17
+tags:
+  - high
+  - creates-order
+---
+- runFlow: shared/login.yaml
+- runFlow: shared/add_product.yaml
+- tapOn: "السلة"
+- waitForAnimationToEnd:
+    timeout: 4000
+- runFlow: shared/select_slot.yaml
+- tapOn:
+    text: "الدفع الإلكتروني"
+- scrollUntilVisible:
+    element:
+      text: "التالى"
+    direction: DOWN
+- tapOn: "التالى"
+- waitForAnimationToEnd:
+    timeout: 4000
+- scrollUntilVisible:
+    element:
+      text: "تأكيد"
+    direction: DOWN
+# WARNING: until BUG 001 is fixed this creates a paid order. See the README.
+- tapOn: "تأكيد"
+- waitForAnimationToEnd:
+    timeout: 4000
+- takeScreenshot: "TC-17"
+- assertNotVisible: "تم تأكيد طلبك بنجاح"

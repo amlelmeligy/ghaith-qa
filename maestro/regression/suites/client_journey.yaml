@@ -1,0 +1,13 @@
+appId: com.quarizm.ghaith
+---
+# حزمة رحلة العميل الكاملة (End-to-End Client Journey)
+# 1. المرحلة الأولى: شاشات الترحيب والبداية (Onboarding)
+- runFlow: ../flows/00_onboarding/01_welcome_screens.yaml
+- runFlow: ../flows/00_onboarding/02_choose_role.yaml
+
+# 2. المرحلة الثانية: تسجيل الدخول وتأكيد الهوية (Auth)
+- runFlow: ../flows/01_auth/01_login_client.yaml
+- runFlow: ../flows/01_auth/03_verify_otp.yaml
+
+# 3. المرحلة الثالثة: واجهة وتجربة العميل (Client Flows)
+- runFlow: ../flows/02_client_flows/02_home_screen.yaml

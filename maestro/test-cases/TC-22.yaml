@@ -1,0 +1,20 @@
+appId: com.quarizm.ghaith
+name: TC-22
+tags:
+  - medium
+---
+- runFlow: shared/login.yaml
+- tapOn: "الحساب"
+- waitForAnimationToEnd:
+    timeout: 4000
+- swipe:
+    start: 50%, 80%
+    end: 50%, 25%
+- waitForAnimationToEnd:
+    timeout: 4000
+- tapOn: "دعوة صديق"
+- waitForAnimationToEnd:
+    timeout: 4000
+- assertVisible: "مشاركة عبر الواتساب"
+- takeScreenshot: "TC-22"
+# Needs clarification: friend count and points are not on this page.

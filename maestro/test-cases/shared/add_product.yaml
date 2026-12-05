@@ -1,0 +1,14 @@
+appId: com.quarizm.ghaith
+---
+- tapOn:
+    text: 'مياه غيث النقية[\s\S]*'
+    index: 0
+- extendedWaitUntil:
+    visible: "أضف إلى السلة"
+    timeout: 10000
+- tapOn: "أضف إلى السلة"
+- waitForAnimationToEnd:
+    timeout: 4000
+- back
+- waitForAnimationToEnd:
+    timeout: 4000

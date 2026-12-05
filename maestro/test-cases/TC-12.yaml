@@ -1,0 +1,16 @@
+appId: com.quarizm.ghaith
+name: TC-12
+tags:
+  - high
+---
+- runFlow: shared/login.yaml
+- runFlow: shared/add_product.yaml
+- tapOn: "السلة"
+- waitForAnimationToEnd:
+    timeout: 4000
+- tapOn: "ادخل الكود"
+- inputText: "TEST000"
+- hideKeyboard
+- tapOn: "تطبيق"
+- takeScreenshot: "TC-12"
+# Needs clarification: the app currently answers that coupons are disabled.

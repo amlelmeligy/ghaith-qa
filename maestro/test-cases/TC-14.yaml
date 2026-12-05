@@ -1,0 +1,18 @@
+appId: com.quarizm.ghaith
+name: TC-14
+tags:
+  - high
+  - creates-order
+---
+- runFlow: shared/login.yaml
+- runFlow: shared/place_cash_order.yaml
+- tapOn: "تتبع الطلب"
+- waitForAnimationToEnd:
+    timeout: 4000
+- tapOn:
+    text: "عرض الطلب"
+    index: 0
+- waitForAnimationToEnd:
+    timeout: 4000
+- takeScreenshot: "TC-14"
+# Compare this screen with the cart by hand.

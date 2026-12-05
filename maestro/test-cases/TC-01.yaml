@@ -1,0 +1,8 @@
+appId: com.quarizm.ghaith
+name: TC-01
+tags:
+  - critical
+---
+- runFlow: shared/login.yaml
+- assertVisible: 'أهلا بك[\s\S]*'
+- takeScreenshot: "TC-01"

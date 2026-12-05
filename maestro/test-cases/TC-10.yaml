@@ -1,0 +1,20 @@
+appId: com.quarizm.ghaith
+name: TC-10
+tags:
+  - high
+---
+- runFlow: shared/login.yaml
+- runFlow: shared/add_product.yaml
+- tapOn: "السلة"
+- waitForAnimationToEnd:
+    timeout: 4000
+# Plus button on a 1080 x 2400 screen. Adjust the point on other screen sizes.
+- tapOn:
+    point: "158,567"
+- waitForAnimationToEnd:
+    timeout: 4000
+- scrollUntilVisible:
+    element:
+      text: "التالى"
+    direction: DOWN
+- takeScreenshot: "TC-10"

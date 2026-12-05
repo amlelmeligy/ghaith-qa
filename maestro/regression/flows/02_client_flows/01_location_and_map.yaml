@@ -1,0 +1,53 @@
+appId: com.quarizm.ghaith
+---
+# اختبار شاشة العناوين وفورم إضافة عنوان (الموقع والخريطة)
+# نقطة البداية: الشاشة الرئيسية | نقطة النهاية: الشاشة الرئيسية
+#
+# شرط مسبق (Test Data): لازم يكون على الحساب عنوان اسمه QA_Automation ومكتمل
+# (فيه "العنوان المختصر")، لأن التطبيق بيرفض إتمام الطلب على عنوان ناقص.
+# الفورم هنا بيتفتح ويتراجع من غير حفظ عشان ما نضيفش عنوان جديد في كل تشغيلة.
+
+# المدينة الحالية ظاهرة في أعلى الرئيسية
+- assertVisible: ".*أهلا بك.*"
+- assertVisible: "الرياض"
+
+# فتح قائمة العناوين من الحساب
+- tapOn: "الحساب"
+- tapOn: "عناويني"
+- assertVisible: "إضافة عنوان"
+- takeScreenshot: saved_addresses_list
+
+# التأكد من وجود عنوان الاختبار المكتمل
+- assertVisible: ".*QA_Automation.*"
+
+# فتح فورم إضافة عنوان جديد والتأكد من الحقول الإجبارية
+- tapOn: "إضافة عنوان"
+- assertVisible: "إضافة عنوان جديد"
+- assertVisible: "اضغط لتحديد موقعك على الخريطة"
+- assertVisible: "اسم العنوان"
+- assertVisible: "البلد"
+- assertVisible: "الولاية / المحافظة"
+- assertVisible: "المدينة"
+- takeScreenshot: add_address_form_top
+
+# اختيار البلد من القائمة المنسدلة
+- tapOn:
+    text: "يرجي الاختيار"
+    index: 0
+- tapOn: "المملكة العربية السعودية"
+- assertVisible: "المملكة العربية السعودية"
+
+# باقي الفورم: العنوان المختصر وزر الحفظ
+- scrollUntilVisible:
+    element: "حفظ العنوان"
+    direction: DOWN
+- assertVisible: "العنوان المختصر"
+- assertVisible: ".*تعيين كعنوان افتراضي.*"
+- takeScreenshot: add_address_form_bottom
+
+# الرجوع من غير حفظ ثم العودة للرئيسية
+- back
+- assertVisible: "إضافة عنوان"
+- back
+- tapOn: "الرئيسية"
+- assertVisible: ".*أهلا بك.*"

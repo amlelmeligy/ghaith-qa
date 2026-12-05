@@ -1,0 +1,14 @@
+appId: com.quarizm.ghaith
+name: TC-04
+tags:
+  - critical
+  - creates-order
+---
+- runFlow: shared/login.yaml
+- runFlow: shared/place_cash_order.yaml
+- takeScreenshot: "TC-04"
+- tapOn: "تتبع الطلب"
+- waitForAnimationToEnd:
+    timeout: 4000
+- assertVisible: "الحالية"
+- takeScreenshot: "TC-04b"

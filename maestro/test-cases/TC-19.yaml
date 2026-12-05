@@ -1,0 +1,11 @@
+appId: com.quarizm.ghaith
+name: TC-19
+tags:
+  - medium
+---
+- runFlow: shared/login.yaml
+- tapOn: "جالونات"
+- waitForAnimationToEnd:
+    timeout: 4000
+- assertVisible: "الأقسام"
+- takeScreenshot: "TC-19"

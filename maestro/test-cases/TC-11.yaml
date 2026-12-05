@@ -1,0 +1,17 @@
+appId: com.quarizm.ghaith
+name: TC-11
+tags:
+  - high
+---
+- runFlow: shared/login.yaml
+- runFlow: shared/add_product.yaml
+- tapOn: "السلة"
+- waitForAnimationToEnd:
+    timeout: 4000
+# Delete icon on a 1080 x 2400 screen. Adjust the point on other screen sizes.
+- tapOn:
+    point: "124,371"
+- extendedWaitUntil:
+    visible: "سلتك فارغة"
+    timeout: 8000
+- takeScreenshot: "TC-11"

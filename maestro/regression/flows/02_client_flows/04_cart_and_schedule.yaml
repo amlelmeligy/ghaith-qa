@@ -1,0 +1,78 @@
+appId: com.quarizm.ghaith
+---
+# اختبار سلة التسوق: المنتج، العنوان، موعد التوصيل، طرق الدفع، وملخص الأسعار
+# نقطة البداية: أي تاب رئيسي والمنتج مضاف للسلة | نقطة النهاية: شاشة "ملخص الطلب" قبل التأكيد
+# شرط مسبق: عنوان QA_Automation موجود على الحساب، وفيه مواعيد توصيل متاحة الأسبوع القادم
+
+- tapOn: "السلة"
+- assertVisible: "سلة التسوق"
+
+# المنتج المضاف وحدّه الأدنى ظاهرين في السلة
+- assertVisible: ".*مياه غيث 330 مل \\(عبوة 40\\).*الحد الأدنى للطلب 12 عبوة.*"
+- assertVisible: "كود الخصم"
+- assertVisible: "تطبيق"
+- takeScreenshot: cart_screen
+
+# تغيير عنوان التوصيل لعنوان الاختبار المكتمل
+# (زر "تغيير" جزء من كارت العنوان ومالوش عنصر مستقل، فبنضغط على مكانه جوه الكارت نفسه)
+- scrollUntilVisible:
+    element: ".*عنوان التوصيل.*تغيير.*"
+    direction: DOWN
+- tapOn:
+    text: ".*عنوان التوصيل.*تغيير.*"
+    point: "12%,46%"
+- assertVisible: "عناويني"
+- tapOn: ".*QA_Automation.*"
+- extendedWaitUntil:
+    visible: ".*عنوان التوصيل.*QA_Automation.*"
+    timeout: 15000
+- takeScreenshot: cart_address_selected
+
+# فتح اختيار موعد التوصيل: زر "اختر الموعد" في آخر الكارت (80% من ارتفاعه)
+# بننزل لحد ما أول طريقة دفع تظهر عشان كارت الموعد اللي فوقها يبقى ظاهر بالكامل
+- scrollUntilVisible:
+    element: "الدفع عند الاستلام"
+    direction: DOWN
+- assertVisible: ".*موعد التوصيل.*اختر الموعد"
+- tapOn:
+    text: ".*موعد التوصيل.*اختر الموعد"
+    point: "50%,80%"
+- assertVisible: "إختر موعد التوصيل"
+- assertVisible: "هذا الأسبوع"
+- assertVisible: "الأجندة"
+- takeScreenshot: delivery_slots_this_week
+
+# الانتقال للأسبوع القادم (سهم من غير نص) واختيار أول موعد متاح
+- tapOn:
+    point: "8%,24%"
+- extendedWaitUntil:
+    visible: "المواعيد المتاحة"
+    timeout: 20000
+- takeScreenshot: delivery_slots_next_week
+- tapOn:
+    text: "\\d{2}:00 (ص|م)"
+    index: 0
+- tapOn: "تأكيد الموعد"
+
+# الموعد المختار بيظهر في السلة
+- extendedWaitUntil:
+    visible: ".*موعد التوصيل.*\\d{2}:00 (ص|م) - \\d{2}:00 (ص|م).*تغيير"
+    timeout: 15000
+- takeScreenshot: cart_slot_selected
+
+# طرق الدفع الثلاثة وملخص الأسعار
+- scrollUntilVisible:
+    element: "التالى"
+    direction: DOWN
+- assertVisible: "الدفع عند الاستلام"
+- assertVisible: "الدفع الإلكتروني"
+- assertVisible: "المحفظة"
+- assertVisible: ".*ملخص الطلب.*المجموع الفرعي.*الضريبة \\(15%\\).*الإجمالي.*"
+- takeScreenshot: cart_payment_and_summary
+
+# المتابعة لملخص الطلب
+- tapOn: "التالى"
+- extendedWaitUntil:
+    visible: ".*موعد التوصيل:.*"
+    timeout: 15000
+- takeScreenshot: checkout_navigation

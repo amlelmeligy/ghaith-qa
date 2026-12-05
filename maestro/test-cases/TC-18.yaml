@@ -1,0 +1,27 @@
+appId: com.quarizm.ghaith
+name: TC-18
+tags:
+  - medium
+---
+- runFlow: shared/login.yaml
+- tapOn: 'ابحث عن المياه التي تحتاجها[\s\S]*'
+- waitForAnimationToEnd:
+    timeout: 4000
+- inputText: "مياه"
+- pressKey: Enter
+- waitForAnimationToEnd:
+    timeout: 4000
+- assertVisible: "نتائج البحث"
+- takeScreenshot: "TC-18"
+- back
+- waitForAnimationToEnd:
+    timeout: 4000
+- tapOn: 'ابحث عن المياه التي تحتاجها[\s\S]*'
+- waitForAnimationToEnd:
+    timeout: 4000
+- inputText: "zzzz"
+- pressKey: Enter
+- waitForAnimationToEnd:
+    timeout: 4000
+- assertVisible: "لا توجد منتجات"
+- takeScreenshot: "TC-18b"

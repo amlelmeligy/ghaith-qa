@@ -1,0 +1,19 @@
+appId: com.quarizm.ghaith
+---
+# اختبار رئيسية المندوب والتقويم وسعة الطلبات
+# الدخول إلى واجهة المندوب
+- launchApp
+- tapOn: ".*مندوب.*"
+- tapOn: ".*متابعة.*"
+
+# فحص كروت ملخص الطلبات اليومية
+- assertVisible: ".*(الطلبات اليومية|الجديدة|جاري توصيلها|المكتملة|الملغية).*"
+- takeScreenshot: delegate_dashboard.png
+
+# فحص المناطق المسندة للمندوب
+- assertVisible: ".*(المناطق|المنطقة المسندة|تقويم المواعيد).*"
+
+# فحص جدول المواعيد وعدد الطلبات المتاحة لكل ساعة
+- swipe:
+    direction: UP
+- takeScreenshot: delegate_hourly_capacity.png

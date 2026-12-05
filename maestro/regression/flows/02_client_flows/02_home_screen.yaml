@@ -1,0 +1,43 @@
+appId: com.quarizm.ghaith
+---
+# اختبار الشاشة الرئيسية للعميل والتنقل بين التابات
+# نقطة البداية: بعد تسجيل الدخول | نقطة النهاية: الشاشة الرئيسية
+
+# التأكد من عناصر الرئيسية: الترحيب، البحث، التصنيفات، المنتجات
+- extendedWaitUntil:
+    visible: ".*أهلا بك.*"
+    timeout: 20000
+- assertVisible: "ابحث عن المياه التي تحتاجها..."
+- assertVisible: "الكل"
+- assertVisible: "عبوات صغيرة"
+- assertVisible: "جالونات"
+- assertVisible: "كراتين"
+- assertVisible: ".*مياه غيث.*"
+- takeScreenshot: 01_home_screen_verified
+
+# تاب السلة
+- tapOn: "السلة"
+- assertVisible: "سلة التسوق"
+- takeScreenshot: 02_cart_screen
+
+# تاب الطلبات
+- tapOn: "الطلبات"
+- assertVisible: "الحالية"
+- assertVisible: "المنتهية"
+- takeScreenshot: 03_orders_screen
+
+# تاب المحادثات
+- tapOn: "المحادثات"
+- takeScreenshot: 04_chat_screen
+
+# تاب الحساب
+- tapOn: "الحساب"
+- assertVisible: "طلباتي"
+- assertVisible: "المحفظة"
+- assertVisible: "عناويني"
+- takeScreenshot: 05_account_screen
+
+# العودة للرئيسية
+- tapOn: "الرئيسية"
+- assertVisible: ".*أهلا بك.*"
+- takeScreenshot: 06_back_to_home

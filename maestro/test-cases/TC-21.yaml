@@ -1,0 +1,50 @@
+appId: com.quarizm.ghaith
+name: TC-21
+tags:
+  - medium
+---
+- runFlow: shared/login.yaml
+- tapOn: "الحساب"
+- waitForAnimationToEnd:
+    timeout: 4000
+- swipe:
+    start: 50%, 80%
+    end: 50%, 25%
+- waitForAnimationToEnd:
+    timeout: 4000
+- tapOn: "اللغة.*"
+- waitForAnimationToEnd:
+    timeout: 4000
+- tapOn: "English"
+- waitForAnimationToEnd:
+    timeout: 4000
+- back
+- waitForAnimationToEnd:
+    timeout: 4000
+- tapOn: "Home"
+- waitForAnimationToEnd:
+    timeout: 4000
+- assertVisible: "Featured products"
+- takeScreenshot: "TC-21"
+- tapOn: "Account"
+- waitForAnimationToEnd:
+    timeout: 4000
+- swipe:
+    start: 50%, 80%
+    end: 50%, 25%
+- waitForAnimationToEnd:
+    timeout: 4000
+- tapOn: "Language.*"
+- waitForAnimationToEnd:
+    timeout: 4000
+- tapOn: "اللغة العربية"
+- waitForAnimationToEnd:
+    timeout: 4000
+- back
+- waitForAnimationToEnd:
+    timeout: 4000
+- tapOn: "الرئيسية"
+- waitForAnimationToEnd:
+    timeout: 4000
+- assertVisible: "المنتجات المميزة"
+- takeScreenshot: "TC-21b"

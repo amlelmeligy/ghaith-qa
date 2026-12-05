@@ -1,0 +1,22 @@
+# Playwright
+node_modules/
+playwright/test-results/
+playwright/playwright-report/
+playwright/blob-report/
+playwright/.cache/
+
+# Maestro run output
+results*.xml
+results-debug/
+.maestro/
+
+# Claude / MCP local files
+.mcp.json
+.playwright-mcp/
+
+# Local env and OS files
+.env
+.env.*
+Thumbs.db
+Desktop.ini
+.DS_Store

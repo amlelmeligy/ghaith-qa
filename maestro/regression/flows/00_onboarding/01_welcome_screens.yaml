@@ -1,0 +1,29 @@
+appId: com.quarizm.ghaith
+---
+# اختبار شاشات البداية: اختيار اللغة ثم شاشات الترحيب (Onboarding Screens)
+# نقطة البداية: أي حالة (بيمسح بيانات التطبيق) | نقطة النهاية: شاشة "إختر نوع حسابك"
+- launchApp:
+    clearState: true
+
+# شاشة اختيار اللغة (العربية محددة تلقائياً)
+- extendedWaitUntil:
+    visible: "اختر اللغة"
+    timeout: 30000
+- assertVisible: "اللغة العربية"
+- assertVisible: "English"
+- takeScreenshot: language_selection
+- tapOn: "متابعة"
+
+# الشاشة الترحيبية الأولى
+- assertVisible: "التالي"
+- assertVisible: "تخطي"
+- takeScreenshot: onboarding_1
+
+# الانتقال للشاشة الترحيبية الثانية
+- tapOn: "التالي"
+- takeScreenshot: onboarding_2
+
+# تخطي باقي شاشات الترحيب والوصول لاختيار نوع الحساب
+- tapOn: "تخطي"
+- assertVisible: "إختر نوع حسابك"
+- takeScreenshot: after_onboarding

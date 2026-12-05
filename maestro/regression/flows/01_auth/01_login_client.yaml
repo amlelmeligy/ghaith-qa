@@ -1,0 +1,27 @@
+appId: com.quarizm.ghaith
+env:
+  CLIENT_PHONE: ${CLIENT_PHONE || '500500500'}
+---
+# اختبار تسجيل دخول العميل برقم الجوال
+# نقطة البداية: شاشة "إبدأ رحلتك معنا" | نقطة النهاية: شاشة "تأكيد رقم الجوال" (OTP)
+
+# اختيار تسجيل الدخول
+- tapOn: "تسجيل دخول"
+- assertVisible: "تسجيل الدخول"
+- assertVisible: "رقم الجوال"
+- takeScreenshot: client_login_screen
+
+# إدخال رقم الجوال (من غير الصفر الأول، كود الدولة +966 ثابت)
+- tapOn: "05xxxxxxxx"
+- inputText: ${CLIENT_PHONE}
+- hideKeyboard
+- takeScreenshot: client_phone_entered
+
+# طلب رمز التحقق
+- tapOn: "إرسال رمز التحقق"
+- extendedWaitUntil:
+    visible: "تأكيد رقم الجوال"
+    timeout: 20000
+# التأكد إن الرقم المعروض هو نفس الرقم المدخل
+- assertVisible: ".*${CLIENT_PHONE}"
+- takeScreenshot: client_otp_requested

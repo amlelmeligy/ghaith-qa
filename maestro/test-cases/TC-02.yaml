@@ -1,0 +1,16 @@
+appId: com.quarizm.ghaith
+name: TC-02
+tags:
+  - critical
+---
+- runFlow: shared/open_login.yaml
+- tapOn: "05xxxxxxxx"
+- inputText: "500500500"
+- hideKeyboard
+- tapOn: "إرسال رمز التحقق"
+- waitForAnimationToEnd:
+    timeout: 4000
+- inputText: "0000"
+- assertVisible: "رمز التحقق غير صحيح أو منتهي الصلاحية."
+- takeScreenshot: "TC-02"
+- assertVisible: "تأكيد رقم الجوال"

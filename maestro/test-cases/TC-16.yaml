@@ -1,0 +1,27 @@
+appId: com.quarizm.ghaith
+name: TC-16
+tags:
+  - high
+---
+- runFlow: shared/login.yaml
+- runFlow: shared/add_product.yaml
+- tapOn: "السلة"
+- waitForAnimationToEnd:
+    timeout: 4000
+- runFlow: shared/select_slot.yaml
+- tapOn:
+    text: "المحفظة"
+- scrollUntilVisible:
+    element:
+      text: "التالى"
+    direction: DOWN
+- tapOn: "التالى"
+- waitForAnimationToEnd:
+    timeout: 4000
+- scrollUntilVisible:
+    element:
+      text: "تأكيد"
+    direction: DOWN
+- tapOn: "تأكيد"
+- assertVisible: "رصيد المحفظة غير كافٍ."
+- takeScreenshot: "TC-16"

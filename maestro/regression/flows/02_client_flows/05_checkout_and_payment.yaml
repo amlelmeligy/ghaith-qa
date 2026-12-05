@@ -1,0 +1,36 @@
+appId: com.quarizm.ghaith
+---
+# اختبار صفحة ملخص الطلب وتأكيده (Checkout & Payment)
+# القاعدة: الدفع عند الاستلام هو الخيار الافتراضي (ما اخترناش أي طريقة دفع في السلة)
+# نقطة البداية: شاشة "ملخص الطلب" قبل التأكيد | نقطة النهاية: قائمة الطلبات
+# تنبيه: الـ flow ده بيعمل طلب حقيقي على حساب الاختبار (بيتلغي بعدها في flow الإلغاء)
+
+- assertVisible: "ملخص الطلب"
+- assertVisible: ".*مياه غيث 330 مل \\(عبوة 40\\).*الكمية: 12.*"
+- assertVisible: ".*موعد التوصيل:.*"
+- assertVisible: ".*عنوان التوصيل.*QA_Automation.*"
+- takeScreenshot: checkout_summary_top
+
+# طريقة الدفع الافتراضية = الدفع عند الاستلام
+- scrollUntilVisible:
+    element: "تأكيد"
+    direction: DOWN
+- assertVisible: "الدفع عند الاستلام"
+- assertNotVisible: "الدفع الإلكتروني"
+- assertVisible: ".*المجموع الفرعي.*الضريبة \\(15%\\).*الإجمالي.*"
+- takeScreenshot: checkout_payment_method
+
+# تأكيد الطلب
+- tapOn: "تأكيد"
+- extendedWaitUntil:
+    visible: "تم تأكيد طلبك بنجاح.*"
+    timeout: 30000
+- assertVisible: "تتبع الطلب"
+- assertVisible: "العودة للرئيسية"
+- takeScreenshot: order_confirmed_success
+
+# الانتقال لتتبع الطلب
+- tapOn: "تتبع الطلب"
+- extendedWaitUntil:
+    visible: "الحالية"
+    timeout: 15000
