@@ -8,6 +8,8 @@ Tests for **Ghaith**, a water sales and delivery app (`com.quarizm.ghaith`): the
 Ghaith-QA\
 ├── docs\
 │   ├── Mobile-Test-Report.pdf     # Test report
+│   ├── Bug-Audit-Report.pdf       # Bug audit (18 defects, public copy)
+│   ├── Performance-Test-Report.pdf # Load and performance test (public copy)
 │   ├── Test-Cases.xlsx            # Test cases (TC-01 → TC-25)
 │   └── screenshots\               # Screenshots from the manual run
 ├── maestro\
@@ -15,6 +17,8 @@ Ghaith-QA\
 │   └── regression\                # Full automation by screen: client and delegate
 └── playwright\                    # General web smoke checks
 ```
+
+> The bug audit and performance reports are public copies. Account details, test phone numbers, the server address, and the details of security defects (BUG-009, BUG-011, BUG-015) are removed. The full versions are shared privately with the engineering team.
 
 ## Maestro (mobile app)
 
