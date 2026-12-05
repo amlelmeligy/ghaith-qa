@@ -5,7 +5,7 @@ appId: com.quarizm.ghaith
 
 # فتح قائمة طلبات المندوب
 - tapOn: ".*(الطلبات|قائمة الطلبات|المهام|طلباتي).*"
-- takeScreenshot: delegate_orders_list.png
+- takeScreenshot: delegate_orders_list
 
 # التحقق من تفاصيل الطلب: اسم العميل، الحي/المنطقة، موعد التوصيل، وحالة الطلب
 - assertVisible: ".*(طلب رقم|العميل|العنوان|الموعد).*"
@@ -14,4 +14,4 @@ appId: com.quarizm.ghaith
 - tapOn:
     text: ".*(الجديدة|قيد التوصيل|المكتملة).*"
     optional: true
-- takeScreenshot: delegate_filtered_orders.png
+- takeScreenshot: delegate_filtered_orders

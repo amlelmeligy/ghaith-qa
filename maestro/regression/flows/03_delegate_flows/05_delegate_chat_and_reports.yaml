@@ -5,7 +5,7 @@ appId: com.quarizm.ghaith
 - tapOn:
     text: ".*(شات|محادثة مع العميل|تواصل).*"
     optional: true
-- takeScreenshot: delegate_chat_screen.png
+- takeScreenshot: delegate_chat_screen
 
 # إرسال رسالة لتأكيد الوصول
 - tapOn:
@@ -22,4 +22,4 @@ appId: com.quarizm.ghaith
 - tapOn:
     text: ".*(إبلاغ عن مشكلة|تقديم بلاغ|شكوى).*"
     optional: true
-- takeScreenshot: delegate_report_issue.png
+- takeScreenshot: delegate_report_issue

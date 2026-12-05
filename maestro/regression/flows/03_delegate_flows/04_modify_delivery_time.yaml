@@ -5,7 +5,7 @@ appId: com.quarizm.ghaith
 
 # الضغط على خيار تعديل موعد التوصيل
 - tapOn: ".*(تعديل الموعد|تغيير الوقت|تعديل موعد التوصيل).*"
-- takeScreenshot: modify_delivery_time_dialog.png
+- takeScreenshot: modify_delivery_time_dialog
 
 # اختيار موعد زمني جديد من المواعيد المتاحة
 - tapOn:
@@ -13,4 +13,4 @@ appId: com.quarizm.ghaith
 
 # تأكيد تغيير الموعد وإرسال إشعار للعميل
 - tapOn: ".*(تأكيد الموعد|حفظ|تعديل).*"
-- takeScreenshot: delivery_time_modified_success.png
+- takeScreenshot: delivery_time_modified_success

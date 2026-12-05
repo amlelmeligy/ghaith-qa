@@ -8,8 +8,6 @@
 
 ```text
 maestro\regression\
-├── config\
-│   └── env.yaml                         # متغيرات البيئة (رقم الاختبار، التايم أوت)
 ├── flows\
 │   ├── 00_onboarding\                   # شاشات البداية والترحيب
 │   │   ├── 01_welcome_screens.yaml      # تصفح شاشات الترحيب الثلاث

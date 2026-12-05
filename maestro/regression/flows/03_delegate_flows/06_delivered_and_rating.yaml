@@ -3,11 +3,11 @@ appId: com.quarizm.ghaith
 # اختبار إتمام التسليم وتقييم العميل من المندوب
 # الضغط على زر تأكيد التسليم
 - tapOn: ".*(تأكيد التسليم|تم التسليم|إنهاء الطلب).*"
-- takeScreenshot: confirm_delivery_dialog.png
+- takeScreenshot: confirm_delivery_dialog
 
 # إدخال كود التسليم أو تأكيد استلام العميل
 - tapOn: ".*(نعم|تأكيد|تم).*"
-- takeScreenshot: order_completed_screen.png
+- takeScreenshot: order_completed_screen
 
 # شاشة تقييم العميل وإضافة ملاحظات داخلية مرتبطة بحساب العميل
 - tapOn:
@@ -15,4 +15,4 @@ appId: com.quarizm.ghaith
     optional: true
 - tapOn: ".*(إرسال التقييم|حفظ التقييم|تم).*"
     optional: true
-- takeScreenshot: delegate_rating_submitted.png
+- takeScreenshot: delegate_rating_submitted

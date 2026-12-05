@@ -8,7 +8,7 @@ appId: com.quarizm.ghaith
 
 # فحص كروت ملخص الطلبات اليومية
 - assertVisible: ".*(الطلبات اليومية|الجديدة|جاري توصيلها|المكتملة|الملغية).*"
-- takeScreenshot: delegate_dashboard.png
+- takeScreenshot: delegate_dashboard
 
 # فحص المناطق المسندة للمندوب
 - assertVisible: ".*(المناطق|المنطقة المسندة|تقويم المواعيد).*"
@@ -16,4 +16,4 @@ appId: com.quarizm.ghaith
 # فحص جدول المواعيد وعدد الطلبات المتاحة لكل ساعة
 - swipe:
     direction: UP
-- takeScreenshot: delegate_hourly_capacity.png
+- takeScreenshot: delegate_hourly_capacity
