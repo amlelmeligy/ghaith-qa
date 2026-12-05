@@ -1,42 +1,42 @@
 # Ghaith QA
 
-اختبارات تطبيق **غيث** لبيع وتوصيل المياه (`com.quarizm.ghaith`): الاختبار اليدوي، وأتمتة الموبايل بـ Maestro، واختبارات ويب بـ Playwright.
+Tests for **Ghaith**, a water sales and delivery app (`com.quarizm.ghaith`): the manual test run, mobile automation with Maestro, and web smoke tests with Playwright.
 
-## محتوى المشروع
+## What's in this repo
 
 ```text
 Ghaith-QA\
 ├── docs\
-│   ├── Mobile-Test-Report.pdf     # تقرير الاختبار
-│   ├── Test-Cases.xlsx            # حالات الاختبار (TC-01 → TC-25)
-│   └── screenshots\               # صور نتائج التشغيل اليدوي
+│   ├── Mobile-Test-Report.pdf     # Test report
+│   ├── Test-Cases.xlsx            # Test cases (TC-01 → TC-25)
+│   └── screenshots\               # Screenshots from the manual run
 ├── maestro\
-│   ├── test-cases\                # flow لكل حالة اختبار من الإكسل (TC-XX.yaml)
-│   └── regression\                # أتمتة كاملة حسب الشاشات: العميل والمندوب
-└── playwright\                    # فحوصات ويب عامة (smoke)
+│   ├── test-cases\                # One flow per test case in the sheet (TC-XX.yaml)
+│   └── regression\                # Full automation by screen: client and delegate
+└── playwright\                    # General web smoke checks
 ```
 
-## Maestro (تطبيق الموبايل)
+## Maestro (mobile app)
 
-المتطلبات: Maestro CLI، ومحاكي أو جهاز عليه التطبيق.
+You need the Maestro CLI and an emulator or device with the app installed.
 
 ```cmd
 cd maestro\test-cases
-maestro test .                          :: كل حالات الاختبار
-maestro test . --include-tags=critical  :: الحالات الحرجة بس
+maestro test .                          :: all test cases
+maestro test . --include-tags=critical  :: critical cases only
 
 cd maestro\regression
-run_smoke.bat                           :: فحص سريع
-run_all.bat                             :: الانحدار الشامل (عميل + مندوب)
+run_smoke.bat                           :: quick smoke test
+run_all.bat                             :: full regression (client + delegate)
 ```
 
-تفاصيل كل جزء في الـ README بتاعه: [test-cases](maestro/test-cases/README.md) و [regression](maestro/regression/README.md).
+Each part has its own README: [test-cases](maestro/test-cases/README.md) and [regression](maestro/regression/README.md).
 
-> ⚠️ الاختبارات بتسجل دخول بحساب الاختبار، وبعضها بيعمل طلبات حقيقية. اقرأ [test-cases/README.md](maestro/test-cases/README.md) قبل التشغيل.
+> ⚠️ The tests sign in with the test account, and some of them place real orders. Read [test-cases/README.md](maestro/test-cases/README.md) before you run them.
 
-## Playwright (الويب)
+## Playwright (web)
 
-فحوصات عامة على أي صفحة: إنها بتفتح من غير أخطاء، وليها عنوان، ومفيهاش أخطاء JavaScript ولا صور مكسورة، ومفيش سكرول بالعرض. بتشتغل على شاشة كمبيوتر وشاشة موبايل.
+General checks that work on any page: it opens without a server error, has a title, has no JavaScript errors or broken images, and does not scroll sideways. Each check runs at a desktop size and a mobile size.
 
 ```powershell
 cd playwright
@@ -47,4 +47,4 @@ npx playwright test
 npx playwright show-report
 ```
 
-لإضافة صفحات تانية للفحص، زوّدها في `PAGES` جوه [tests/smoke.spec.ts](playwright/tests/smoke.spec.ts).
+To check more pages, add them to `PAGES` in [tests/smoke.spec.ts](playwright/tests/smoke.spec.ts).
